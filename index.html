@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW SEASON RESTAURANT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100e0a;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg,#17130a,#30220b);
+  border-bottom: 3px solid #d4a52c;
+}
+
+.logo { font-size: 50px; }
+
+header h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: 48px;
+  color: #e8bd53;
+  letter-spacing: 4px;
+}
+
+header h2 {
+  letter-spacing: 6px;
+  font-size: 20px;
+}
+
+header p {
+  color: #e8bd53;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+nav {
+  background: #211a0d;
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #a67c24;
+}
+
+nav a {
+  color: #e8bd53;
+  text-decoration: none;
+  margin: 8px 12px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.menu-title {
+  text-align: center;
+  color: #e8bd53;
+  font-family: 'Playfair Display',serif;
+  font-size: 36px;
+  margin-bottom: 35px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.category {
+  background: #1d1a13;
+  border: 1px solid #a67c24;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.category h2 {
+  color: #edc45b;
+  font-family: 'Playfair Display',serif;
+  font-size: 23px;
+  border-bottom: 1px solid #80601e;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.food {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #55451f;
+}
+
+.food img {
+  width: 78px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid #d4a52c;
+  flex-shrink: 0;
+  background: #30220b;
+}
+
+.food-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.food-info h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.food-info p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.price {
+  color: #f4c44f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  background: #211a0d;
+  border-top: 2px solid #d4a52c;
+}
+
+footer h2 {
+  color: #e8bd53;
+  font-family: 'Playfair Display',serif;
+  font-size: 30px;
+}
+
+footer p {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.gold { color: #e8bd53; }
+
+@media(max-width:700px) {
+  header h1 { font-size: 34px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-title { font-size: 29px; }
+  nav a { margin: 5px; font-size: 11px; }
+  .food img { width: 72px; height: 65px; }
+}
+
+@media print {
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  nav { display: none; }
+  .category { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">👨‍🍳</div>
+  <h1>NEW SEASON</h1>
+  <h2>RESTAURANT</h2>
+  <p>GOOD FOOD • GOOD MOOD • ALWAYS</p>
+</header>
+
+<nav>
+  <a href="#breakfast">Breakfast</a>
+  <a href="#appetizers">Appetizers</a>
+  <a href="#main">Main Dishes</a>
+  <a href="#somali">Somali Food</a>
+  <a href="#pizza">Pizza</a>
+  <a href="#juices">Juices</a>
+  <a href="#drinks">Drinks</a>
+  <a href="#desserts">Desserts</a>
+</nav>
+
+<main class="container">
+
+<h2 class="menu-title">OUR SPECIAL MENU</h2>
+
+<div class="menu-grid" id="menu"></div>
+
+</main>
+
+<footer>
+  <h2>NEW SEASON RESTAURANT</h2>
+  <p class="gold">GOOD FOOD • GOOD MOOD • ALWAYS</p>
+  <p>📍 Location: Jijiga, Ethiopia</p>
+  <p>📞 Phone: Add Your Phone Number</p>
+  <p>DINE IN • TAKE AWAY • DELIVERY</p>
+  <p>© 2026 NEW SEASON RESTAURANT</p>
+</footer>
+
+<script>
+
+// IMAGE DATABASE
+const images = {
+  breakfast: [
+    "photo-1533089860892-a7c6f0a88666",
+    "photo-1525351484163-7529414344d8",
+    "photo-1528207776546-365bb710ee93",
+    "photo-1498837167922-ddd27525d352",
+    "photo-1504754524776-8f4f37790ca0"
+  ],
+  appetizers: [
+    "photo-1562967914-608f82629710",
+    "photo-1527477396000-e27163b481c2",
+    "photo-1573080496219-bb080dd4f877",
+    "photo-1601050690597-df0568f70950",
+    "photo-1547592180-85f173990554"
+  ],
+  main: [
+    "photo-1532550907401-a500c9a57435",
+    "photo-1546833999-b9f581a1996d",
+    "photo-1544025162-d76694265947",
+    "photo-1473093295043-cdd812d0e601",
+    "photo-1546069901-ba9599a7e63c"
+  ],
+  somali: [
+    "photo-1512058564366-18510be2db19",
+    "photo-1512621776951-a57141f2eefd",
+    "photo-1547592180-85f173990554",
+    "photo-1515003197210-e0cd7184f8b5",
+    "photo-1546069901-ba9599a7e63c"
+  ],
+  pizza: [
+    "photo-1513104890138-7c749659a591",
+    "photo-1579751626657-72bc17010498",
+    "photo-1568901346375-23c9450c58cd",
+    "photo-1561758033-d89a9ad46330",
+    "photo-1550547660-d9450f859349"
+  ],
+  juices: [
+    "photo-1622597467836-f3285f2131b8",
+    "photo-1613478223719-2ab802602423",
+    "photo-1546173159-315724a31696",
+    "photo-1600271886742-f049cd451bba",
+    "photo-1603569283847-aa295f0d016a"
+  ],
+  drinks: [
+    "photo-1509042239860-f550ce710b93",
+    "photo-1511920170033-f8396924c348",
+    "photo-1461023058943-07fcbe16d735",
+    "photo-1495474472287-4d71bcdd2085",
+    "photo-1517701604599-bb29b565090c"
+  ],
+  desserts: [
+    "photo-1578985545062-69928b1d9587",
+    "photo-1488477181946-6428a0291777",
+    "photo-1563805042-7684c019e1cb",
+    "photo-1551024506-0bccd828d307",
+    "photo-1571877227200-a0d98ea607e9"
+  ]
+};
+
+// MENU DATABASE
+const categories = [
+{
+ id:"breakfast",
+ title:"☕ BREAKFAST",
+ items:[
+ ["Continental Breakfast","Eggs, bread and salad"],
+ ["Omelette","Fresh vegetable omelette"],
+ ["Pancakes","Sweet pancakes with fruits"],
+ ["Fried Eggs","Eggs served with bread"],
+ ["Somali Breakfast","Traditional Somali breakfast"]
+ ]
+},
+{
+ id:"appetizers",
+ title:"🍗 APPETIZERS",
+ items:[
+ ["Spring Rolls","Crispy vegetable rolls"],
+ ["Chicken Wings","Special spicy wings"],
+ ["French Fries","Golden crispy fries"],
+ ["Sambusa","Meat or lentil sambusa"],
+ ["Soup of the Day","Fresh homemade soup"]
+ ]
+},
+{
+ id:"main",
+ title:"🍽️ MAIN DISHES",
+ items:[
+ ["Grilled Chicken","Chicken with rice and vegetables"],
+ ["Beef Steak","Steak with potatoes"],
+ ["Grilled Fish","Fresh fish with salad"],
+ ["Chicken Pasta","Creamy chicken pasta"],
+ ["Mixed Grill","Special mixed grilled meat"]
+ ]
+},
+{
+ id:"somali",
+ title:"🇸🇴 SOMALI FOOD",
+ items:[
+ ["Canjeero & Suqaar","Traditional Somali food"],
+ ["Bariis & Hilib","Somali rice with meat"],
+ ["Baasto & Hilib","Pasta with Somali sauce"],
+ ["Maraq","Traditional Somali soup"],
+ ["Sambuus","Traditional crispy sambuus"]
+ ]
+},
+{
+ id:"pizza",
+ title:"🍕 PIZZA & BURGERS",
+ items:[
+ ["Margherita Pizza","Tomato and cheese"],
+ ["Meat Lovers Pizza","Beef, chicken and cheese"],
+ ["Chicken Pizza","Chicken and mozzarella"],
+ ["Classic Beef Burger","Beef, lettuce and cheese"],
+ ["Chicken Burger","Grilled chicken burger"]
+ ]
+},
+{
+ id:"juices",
+ title:"🥤 FRESH JUICES",
+ items:[
+ ["Orange Juice","Fresh orange juice"],
+ ["Mango Juice","Fresh mango juice"],
+ ["Avocado Juice","Creamy avocado juice"],
+ ["Pineapple Juice","Fresh pineapple juice"],
+ ["Mixed Fruit Juice","Fresh mixed fruits"]
+ ]
+},
+{
+ id:"drinks",
+ title:"☕ HOT & COLD DRINKS",
+ items:[
+ ["Espresso","Fresh brewed coffee"],
+ ["Cappuccino","Italian coffee"],
+ ["Latte","Milk coffee"],
+ ["Black Tea","Traditional tea"],
+ ["Soft Drinks","Cold refreshments"]
+ ]
+},
+{
+ id:"desserts",
+ title:"🍰 DESSERTS",
+ items:[
+ ["Chocolate Cake","Rich chocolate cake"],
+ ["Cheesecake","Creamy cheesecake"],
+ ["Fruit Salad","Fresh seasonal fruits"],
+ ["Ice Cream","Delicious ice cream"],
+ ["Pancakes","Sweet dessert pancakes"]
+ ]
+}
+];
+
+// BUILD COMPLETE MENU
+const menu = document.getElementById("menu");
+
+categories.forEach(category => {
+
+  const section = document.createElement("section");
+  section.className = "category";
+  section.id = category.id;
+
+  const title = document.createElement("h2");
+  title.textContent = category.title;
+  section.appendChild(title);
+
+  category.items.forEach((item,index) => {
+
+    const food = document.createElement("div");
+    food.className = "food";
+
+    const img = document.createElement("img");
+    img.src = "https://images.unsplash.com/" +
+      images[category.id][index] +
+      "?auto=format&fit=crop&w=250&q=80";
+    img.alt = item[0];
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "food-info";
+
+    const name = document.createElement("h3");
+    name.textContent = item[0];
+
+    const description = document.createElement("p");
+    description.textContent = item[1];
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = "ETB --";
+
+    info.appendChild(name);
+    info.appendChild(description);
+
+    food.appendChild(img);
+    food.appendChild(info);
+    food.appendChild(price);
+
+    section.appendChild(food);
+  });
+
+  menu.appendChild(section);
+});
+
+</script>
+
+</body>
+</html>
